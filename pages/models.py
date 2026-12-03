@@ -45,7 +45,7 @@ class Page(models.Model):
         null=True,
         blank=True,
     )
-    content = CKEditor5Field('Содержание', 'default', blank=True)
+    content = CKEditor5Field('Содержание', config_name='default', blank=True)
     excerpt = models.TextField('Краткое описание', blank=True, max_length=500)
     meta_title = models.CharField('Meta Title', max_length=200, blank=True)
     meta_description = models.TextField('Meta Description', blank=True, max_length=500)
@@ -122,7 +122,7 @@ class PageBlock(models.Model):
     """Дополнительный блок контента страницы."""
     page = models.ForeignKey(Page, on_delete=models.CASCADE, related_name='blocks')
     title = models.CharField('Заголовок', max_length=200, blank=True)
-    content = CKEditor5Field('Содержание', 'default', blank=True)
+    content = CKEditor5Field('Содержание', config_name='default', blank=True)
     image = models.ImageField('Изображение', upload_to='blocks/%Y/%m/', blank=True, null=True)
     ordering = models.PositiveSmallIntegerField('Порядок', default=0)
     created_at = models.DateTimeField('Создано', auto_now_add=True)
@@ -284,5 +284,5 @@ class MediaGallery(models.Model):
         return self.title
 
     def get_absolute_url(self):
-        return reverse('pages:gallery_detail', kwargs={'slug': self.pk})
+        return reverse('pages:gallery_detail', kwargs={'pk': self.pk})
 

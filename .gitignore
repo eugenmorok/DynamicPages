@@ -12,6 +12,8 @@ build/
 
 # Django
 .env
+.env.*
+!.env.example
 *.db
 *.sqlite3
 *.sqlite
@@ -33,6 +35,7 @@ staticfiles/
 # static/local/
 
 # IDE
+.gigatool/
 .vscode/
 .idea/
 *.swp

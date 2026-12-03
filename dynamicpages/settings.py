@@ -33,7 +33,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     # CKEditor 5
-    'ckeditor5',
     'django_ckeditor_5',
     'csp',  # Content Security Policy
     # Custom apps
@@ -258,12 +257,12 @@ CKEDITOR_5_CONFIGS = {
         ],
     },
 }
-CKEDITOR_5_ALLOW_ALL_FILE_TYPES = True
+CKEDITOR_5_ALLOW_ALL_FILE_TYPES = False  # Разрешаем только изображения (проверка в pages/ckeditor_upload.py)
 CKEDITOR_5_MAX_FILE_SIZE = 10 * 1024 * 1024  # 10MB
-CKEDITOR_5_UPLOAD_FILE_TYPES = ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp', 'pdf', 'doc', 'docx']
+CKEDITOR_5_UPLOAD_FILE_TYPES = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'tiff']
 CKEDITOR_5_FILE_UPLOAD_PERMISSION = 'authenticated'
 CKEDITOR_5_UPLOAD_DIR = 'uploads/ckeditor'
-CK_EDITOR_5_UPLOAD_FILE_VIEW_NAME = 'ck_editor_5_upload_file'
+CK_EDITOR_5_UPLOAD_FILE_VIEW_NAME = 'pages:ck_editor_5_upload_file'
 
 # Maximum upload size for CKEditor
 DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # 10MB

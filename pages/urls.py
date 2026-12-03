@@ -4,6 +4,7 @@ URL-конфигурация приложения pages.
 from django.urls import path
 from django.contrib.auth.decorators import login_required
 from . import views
+from .ckeditor_upload import upload_file as ckeditor_upload_file
 
 app_name = 'pages'
 
@@ -62,4 +63,7 @@ urlpatterns = [
 
     # === Sitemap & robots ===
     path('sitemap.xml', views.sitemap_xml, name='sitemap_xml'),
+
+    # === CKEditor upload (переопределяет встроенную загрузку с проверками) ===
+    path('ckeditor_upload/', ckeditor_upload_file, name='ck_editor_5_upload_file'),
 ]
